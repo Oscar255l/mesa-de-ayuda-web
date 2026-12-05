@@ -1,0 +1,8 @@
+# Todos los archivos de texto con fin de línea LF (igual que en la API)
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
