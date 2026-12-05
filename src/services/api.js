@@ -57,7 +57,40 @@ export async function iniciarSesion(correo, contrasena) {
 
 export function cerrarSesion() {
   borrarToken()
+  perfilEnMemoria = null
 }
 
 // ---------- Usuarios ----------
-export const obtenerMiPerfil = () => pedir('/usuarios/me')
+// El perfil se pide una sola vez y se reutiliza en todas las páginas
+let perfilEnMemoria = null
+export function obtenerMiPerfil() {
+  perfilEnMemoria ??= pedir('/usuarios/me').catch((error) => {
+    perfilEnMemoria = null // si falla, se vuelve a intentar la próxima vez
+    throw error
+  })
+  return perfilEnMemoria
+}
+
+// ---------- Tickets ----------
+// Llamadas con cuerpo JSON (crear, actualizar, comentar)
+const enviarJson = (ruta, metodo, datos) =>
+  pedir(ruta, {
+    method: metodo,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+  })
+
+// filtros: { estado, prioridad, limite, desplazamiento }; los vacíos no se envían
+export function listarTickets(filtros = {}) {
+  const parametros = new URLSearchParams()
+  for (const [clave, valor] of Object.entries(filtros)) {
+    if (valor !== undefined && valor !== '') parametros.set(clave, valor)
+  }
+  return pedir(`/tickets?${parametros}`)
+}
+
+export const obtenerTicket = (id) => pedir(`/tickets/${id}`)
+export const obtenerHistorial = (id) => pedir(`/tickets/${id}/historial`)
+export const crearTicket = (datos) => enviarJson('/tickets', 'POST', datos)
+export const actualizarTicket = (id, cambios) => enviarJson(`/tickets/${id}`, 'PATCH', cambios)
+export const comentarTicket = (id, texto) => enviarJson(`/tickets/${id}/comentarios`, 'POST', { texto })

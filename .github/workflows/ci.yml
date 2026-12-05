@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Revisar el código
+        run: npm run lint
+      - name: Compilar
+        run: npm run build
+      - name: Revisar dependencias
+        run: npm audit --audit-level=high

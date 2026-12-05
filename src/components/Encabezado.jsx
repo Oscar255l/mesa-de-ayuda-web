@@ -1,9 +1,15 @@
 // Barra superior: nombre de la app, usuario conectado y botón de salir.
-import { useNavigate } from 'react-router'
-import { cerrarSesion } from '../services/api.js'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { cerrarSesion, obtenerMiPerfil } from '../services/api.js'
 
-export default function Encabezado({ usuario }) {
+export default function Encabezado() {
+  const [usuario, setUsuario] = useState(null)
   const navegar = useNavigate()
+
+  useEffect(() => {
+    obtenerMiPerfil().then(setUsuario).catch(() => {})
+  }, [])
 
   const salir = () => {
     cerrarSesion()
@@ -12,7 +18,9 @@ export default function Encabezado({ usuario }) {
 
   return (
     <header className="encabezado">
-      <strong>Mesa de ayuda</strong>
+      <Link to="/tickets" className="marca">
+        Mesa de ayuda
+      </Link>
       <div className="encabezado-usuario">
         {usuario && (
           <span>

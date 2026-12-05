@@ -117,3 +117,172 @@ button:disabled {
   margin: 2rem auto;
   padding: 0 1rem;
 }
+
+/* ---------- Semana 2: lista, formulario y detalle ---------- */
+a {
+  color: var(--color-principal);
+}
+
+.marca {
+  font-weight: 700;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--color-principal);
+  color: white;
+  text-decoration: none;
+}
+
+.barra-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.barra-titulo h1 {
+  margin: 0;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.filtro {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+select,
+textarea {
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: white;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla th {
+  background: #f9fafb;
+  font-size: 0.85rem;
+  color: var(--color-suave);
+}
+
+.tabla tbody tr {
+  cursor: pointer;
+}
+
+.tabla tbody tr:hover {
+  background: #eff6ff;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.insignia {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.insignia-abierto { background: #dbeafe; color: #1e40af; }
+.insignia-en_progreso { background: #fef3c7; color: #92400e; }
+.insignia-resuelto { background: #dcfce7; color: #166534; }
+.insignia-cerrado { background: #e5e7eb; color: #374151; }
+.insignia-baja { background: #f3f4f6; color: #374151; }
+.insignia-media { background: #ffedd5; color: #9a3412; }
+.insignia-alta { background: #fee2e2; color: #991b1b; }
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.contenido .tarjeta {
+  margin-bottom: 1rem;
+}
+
+.descripcion {
+  white-space: pre-wrap;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+.datos dt {
+  font-weight: 600;
+  color: var(--color-suave);
+}
+
+.datos dd {
+  margin: 0;
+}
+
+.comentarios,
+.historial {
+  list-style: none;
+  padding: 0;
+}
+
+.comentarios li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.comentarios p {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+}
+
+.historial li {
+  padding: 0.3rem 0;
+}
+
+.formulario button {
+  align-self: flex-start;
+}
