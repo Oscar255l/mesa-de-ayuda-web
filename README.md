@@ -2,7 +2,11 @@
 
 Interfaz web en React para la [API de mesa de ayuda](https://github.com/Oscar255l/mesa-de-ayuda-api): se inicia sesión, se abren tickets y el técnico los atiende.
 
-![Demostración](docs/capturas/demo.gif)
+![Demostración](
+
+https://github.com/user-attachments/assets/17eb1847-41d5-4d62-bfd1-c19d26fff351
+
+)
 
 ## Qué hace
 
